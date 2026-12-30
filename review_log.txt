@@ -1,0 +1,75 @@
+===== DJANGO VERSION =====
+6.1.3
+===== REQUIREMENTS =====
+Django==5.1
+djangorestframework
+django-cors-headers
+gunicorn
+whitenoise
+===== BACKEND URLS =====
+from django.contrib import admin
+from django.urls import path, include
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('api/', include('api.urls')),
+]
+===== API URLS =====
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from .views import EmployeeViewSet, ProductViewSet
+router = DefaultRouter()
+router.register(r'employees', EmployeeViewSet)
+router.register(r'products', ProductViewSet)
+urlpatterns = [path('', include(router.urls))]
+===== GITIGNORE =====
+employees.db
+__pycache__/
+log.txt
+meri.db
+employees.db
+db.sqlite3
+django.log
+__pycache__/
+*.pyc
+.env
+===== GIT STATUS =====
+On branch master
+Your branch is up to date with 'origin/master'.
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	review_log.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+===== DIRECTORY STRUCTURE =====
+./review_log.txt
+./.gitignore
+./README.md
+./App.js
+./App_OneCompiler.js
+./manage.py
+./backend/__init__.py
+./backend/asgi.py
+./backend/settings.py
+./backend/urls.py
+./backend/wsgi.py
+./api/__init__.py
+./api/admin.py
+./api/apps.py
+./api/models.py
+./api/tests.py
+./api/views.py
+./api/migrations/__init__.py
+./api/migrations/0001_initial.py
+./api/serializers.py
+./api/urls.py
+./requirements.txt
+./Procfile
+./runtime.txt
+./frontend/src/main.jsx
+./frontend/src/App.jsx
+./frontend/src/App_OneCompiler.jsx
+./frontend/package.json
+./frontend/.env.example
+./frontend/index.html
+./frontend/README.md
