@@ -21,5 +21,18 @@ def employees():
     rows = conn.execute("SELECT * FROM employees").fetchall()
     conn.close()
     return jsonify([dict(r) for r in rows])
+@app.route('/employees/<int:id>', methods=['PUT', 'DELETE'])
+def one_employee(id):
+    conn = get_db()
+    if request.method == 'PUT':
+        data = request.get_json()
+        conn.execute("UPDATE employees SET name=?, email=?, city=? WHERE id=?", (data['name'], data['email'], data['city'], id))
+        conn.commit()
+        conn.close()
+        return jsonify({"message": "Update ho gaya"})
+    conn.execute("DELETE FROM employees WHERE id=?", (id,))
+    conn.commit()
+    conn.close()
+    return jsonify({"message": "Delete ho gaya"})
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8000, debug=True)
