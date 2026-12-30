@@ -1,0 +1,48 @@
+===== DJANGO SETTINGS =====
+5:SECRET_KEY = 'django-insecure-termux-test-key-change-in-production'
+6:DEBUG = True
+7:ALLOWED_HOSTS = ['*']
+9:INSTALLED_APPS = [
+52:DATABASES = {
+70:CORS_ALLOW_ALL_ORIGINS = True
+72:REST_FRAMEWORK = {
+===== MODELS =====
+from django.db import models
+class Employee(models.Model):
+    name = models.CharField(max_length=100)
+    email = models.EmailField()
+    city = models.CharField(max_length=100)
+    def __str__(self): return self.name
+
+class Product(models.Model):
+    name = models.CharField(max_length=100)
+    price = models.IntegerField()
+    img = models.CharField(max_length=10, default="🛍️")
+    def __str__(self): return self.name
+===== SERIALIZERS =====
+from rest_framework import serializers
+from .models import Employee, Product
+class EmployeeSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Employee
+        fields = '__all__'
+class ProductSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Product
+        fields = '__all__'
+===== VIEWS =====
+from rest_framework import viewsets, filters
+from .models import Employee, Product
+from .serializers import EmployeeSerializer, ProductSerializer
+class EmployeeViewSet(viewsets.ModelViewSet):
+    queryset = Employee.objects.all()
+    serializer_class = EmployeeSerializer
+    filter_backends = [filters.SearchFilter]
+    search_fields = ['name', 'email', 'city']
+class ProductViewSet(viewsets.ModelViewSet):
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
+===== TESTS =====
+from django.test import TestCase
+
+# Create your tests here.
