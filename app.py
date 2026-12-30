@@ -18,7 +18,11 @@ def employees():
         conn.commit()
         conn.close()
         return jsonify({"message": "Save ho gaya"}), 201
-    rows = conn.execute("SELECT * FROM employees").fetchall()
+    search = request.args.get('search', '')
+    if search:
+        rows = conn.execute("SELECT * FROM employees WHERE name LIKE ? OR email LIKE ? OR city LIKE ?", ('%'+search+'%', '%'+search+'%', '%'+search+'%')).fetchall()
+    else:
+        rows = conn.execute("SELECT * FROM employees").fetchall()
     conn.close()
     return jsonify([dict(r) for r in rows])
 @app.route('/employees/<int:id>', methods=['PUT', 'DELETE'])
